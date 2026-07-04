@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFlow | Task Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3effc",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-container": "#885500",
+                        "surface-bright": "#fcf8ff",
+                        "on-surface": "#1b1b24",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-highest": "#e4e1ee",
+                        "outline-variant": "#c7c4d8",
+                        "surface-dim": "#dcd8e5",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-fixed": "#2a1700",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e4e1ee",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline": "#777587",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006c49",
+                        "primary": "#3525cd",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-tint": "#4d44e3",
+                        "surface-container": "#f0ecf9",
+                        "on-tertiary-container": "#ffd4a4",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "on-background": "#1b1b24",
+                        "secondary-container": "#6cf8bb",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f5f2ff",
+                        "background": "#fcf8ff",
+                        "on-secondary-container": "#00714d",
+                        "tertiary": "#684000",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container-high": "#eae6f4",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#fcf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-xs": "4px",
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "stack-xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 10px;
+        }
+        .task-card-glow {
+            box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar (Shared Component Anchor) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col py-stack-lg z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">TaskFlow</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Remote HQ</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">allo</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Team</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto pt-stack-lg space-y-2">
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-lg font-label-md text-label-md font-bold hover:opacity-80 transition-opacity">
+                Invite Team
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Top Bar (Shared Component Anchor) -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 ml-[280px] max-w-[calc(100%-280px)] bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-40">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:outline-none focus:ring-2 focus:ring-primary w-64" placeholder="Search tasks..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">Projects</a>
+<a class="text-primary border-b-2 border-primary font-label-md text-label-md" href="#">Activity</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md font-bold scale-95 active:scale-90 transition-transform">
+                Quick Create
+            </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close up headshot of a professional project manager with a friendly expression, soft studio lighting, high resolution, minimalist office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjFH-CFb-Ez7fZZ_61HL5wcCOARnpPS7tHbn6SHsnNLcubY47rkvFybW6mXsvIgAj5ndflbO3BmkZPY89g8dnj-edagBcAgLTM3MG4MxECP7x8jUQ0rvzc0Sq3hCjaiHjGvItwRx4XcgiFkRJ4zyvAdY0jaXYgKIcUou58uo3rxgHXw_IQRbOFdC-gAk93EMmF7dFIm1WW6gYn25n439_8FPTOcAAiDtR3zEV3SzG2RQTuaGsDI0kH3pM0uSdl2K8-eXzxobZwZ18I"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area / Task Details View -->
+<main class="ml-[280px] p-stack-xl flex justify-center min-h-[calc(100vh-64px)]">
+<div class="w-full max-w-[1000px] bg-white rounded-xl border border-outline-variant task-card-glow flex flex-col overflow-hidden">
+<!-- Sticky Detail Header -->
+<div class="p-stack-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<div class="flex-1 mr-8">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">High Priority</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">TF-1024</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Redesign Mobile Navigation System</h2>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md py-2 pl-4 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer">
+<option>To Do</option>
+<option selected="">In Progress</option>
+<option>Review</option>
+<option>Done</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Task Content Grid -->
+<div class="flex flex-col lg:flex-row flex-1 overflow-hidden">
+<!-- Left Column: Details & Description -->
+<div class="flex-1 p-stack-lg custom-scrollbar overflow-y-auto space-y-stack-xl border-r border-outline-variant">
+<!-- Metadata Section (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="p-stack-md bg-surface-container-low rounded-xl border border-outline-variant">
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-3 uppercase tracking-wider">Assignees</label>
+<div class="flex -space-x-2">
+<div class="w-10 h-10 rounded-full border-2 border-white overflow-hidden" title="Alex Rivera">
+<img class="w-full h-full object-cover" data-alt="Portrait of a creative designer with glasses, warm natural lighting, soft focus artistic background, clean modern look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYAyOpVzYDFrcaWxQv8jLAxmdSo8vgKR5SbEEzO9k4OVu5quOzcINs_SKPWKcX5wZ7d5yqLWySzx9jJbKzNtYH2KqNZrgDi7rlUs4yCdE2hVP65w-X29TsIL01umBBubbpGXx_MvhrLUrd9F3acFh8FcH_XG--pu9bxTSm3jd91KsX58qhbvIPT1Ee8NQQm5dDb4hc-XNDRBuIriM5_vTIdsPZj4o6nhxbJYKK-TE6n2P7BT8ke4N7mryM30CqaM87IdAuPRaQ3dTc"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white overflow-hidden" title="Sarah Chen">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a female software engineer, soft ambient light, neutral studio background, high-end photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnMo2aIALgO_90FcZxqMHQY1NeEyY-R6eEHDFroaCvRg8ONIrDnBMEhgilHKvLsSsKPtcm4VWJR2UM-2cvHLB84mry6TTU4CSqnny9bLYCvSJf2x9-yo14FfbHhRvsrGSNsqSJiOSxMTGcqJ4WocM6CLQMgN2eYxgT7sWBcOTsj-jteQ9xKXQa1zGkvXD3tOSzBZ7CiweJBMLhgWj9vmsTId6hOxgfKhQ8N1Exwp5DeUDO9uNk4FGYvTW7RxLpL438_pcsfuZKUINB"/>
+</div>
+<button class="w-10 h-10 rounded-full border-2 border-dashed border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<div class="p-stack-md bg-surface-container-low rounded-xl border border-outline-variant">
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-3 uppercase tracking-wider">Due Date</label>
+<div class="flex items-center gap-2 text-on-surface font-body-md text-body-md">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<span>Oct 24, 2023</span>
+<span class="text-error font-label-sm text-label-sm ml-auto">Overdue</span>
+</div>
+</div>
+<div class="p-stack-md bg-surface-container-low rounded-xl border border-outline-variant">
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-3 uppercase tracking-wider">Tags</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-sm text-label-sm">UI/UX</span>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full font-label-sm text-label-sm">Sprint 12</span>
+<span class="px-3 py-1 bg-tertiary-container/10 text-on-tertiary-fixed-variant rounded-full font-label-sm text-label-sm">Mobile</span>
+</div>
+</div>
+<div class="p-stack-md bg-surface-container-low rounded-xl border border-outline-variant">
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-3 uppercase tracking-wider">Estimated Time</label>
+<div class="flex items-center gap-2 text-on-surface font-body-md text-body-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">timer</span>
+<span>12 Hours</span>
+</div>
+</div>
+</div>
+<!-- Description Section -->
+<div class="space-y-stack-md">
+<label class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Description</label>
+<div class="prose prose-sm max-w-none text-on-surface font-body-md text-body-md leading-relaxed">
+<p>The current mobile navigation is causing significant friction in the user journey. Based on recent usability tests, users are struggling to find the "Quick Create" action when navigating between deep pages.</p>
+<ul class="list-disc pl-5 space-y-2 mt-4">
+<li>Implement a bottom-anchored navigation bar for improved thumb reach.</li>
+<li>Standardize icon weights to 2px stroke (Lucide style).</li>
+<li>Add haptic feedback triggers for long-press actions on primary tabs.</li>
+<li>Ensure contrast ratios meet WCAG 2.1 AA standards.</li>
+</ul>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">format_bold</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">format_italic</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</button>
+</div>
+</div>
+<!-- Attachments -->
+<div class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Attachments (3)</label>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]">upload</span>
+                                Upload File
+                            </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-10 h-10 bg-error/10 text-error flex items-center justify-center rounded">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-md text-label-md truncate">UX_Audit_V2.pdf</p>
+<p class="text-[10px] text-on-surface-variant">2.4 MB • Oct 12</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+</div>
+<div class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-10 h-10 bg-primary/10 text-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-md text-label-md truncate">nav_mockup_mobile.png</p>
+<p class="text-[10px] text-on-surface-variant">1.1 MB • Oct 13</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Comments & Activity -->
+<div class="w-full lg:w-[360px] bg-surface-container-low flex flex-col overflow-hidden">
+<div class="p-stack-md border-b border-outline-variant">
+<h3 class="font-label-md text-label-md font-bold text-on-surface">Task Activity</h3>
+</div>
+<!-- Comment Thread -->
+<div class="flex-1 p-stack-md custom-scrollbar overflow-y-auto space-y-6">
+<!-- Comment Item -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Profile photo of a young woman with a creative professional look, minimalist office background with soft lighting, high definition, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-1lt5YQ44CJ-WNIzQfvRKd3fJgN85ZibM9_pOpyVUyAKZSJo1MntgIPP9d25Ph3p6afQ9K9Vzs6L8sBShDniOh4F85avEceWSuaw4Uvg5ce0LpmKeJYEC8LSXUC4ttwgwMjsLWD0VJF4KWzuGTP00KQu1c5AdM23vs6rCyKw0hD1clSprio0EYbNyd4OrlYmARMl-x24w7Zm6JtQMOkRHhW91nen1EFDOCNT6XoTxt1L-q-PlO3Nu4bKAOYA2fm9j__PlOTonu4g3"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold">Sarah Chen</span>
+<span class="text-[10px] text-on-surface-variant">2h ago</span>
+</div>
+<div class="bg-white p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl border border-outline-variant shadow-sm">
+<p class="font-body-sm text-body-sm">I've uploaded the initial Figma wireframes. Let me know if the "Quick Create" button placement feels intuitive.</p>
+</div>
+</div>
+</div>
+<!-- Status Update (System) -->
+<div class="flex items-center gap-3 justify-center py-2">
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Status changed to In Progress</span>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<!-- Comment Item -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Modern close up portrait of a senior creative lead, dark background, cinematic lighting, professional attire, focused expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQa1cxJOZbmq1weuYBiqW2C_tGIlBu60JkP2B9r_dij2eI5E-0CoM41IAQoqdH2FWLKpD4t90-dRamM_bVnzBGkyltYiaWeWQYeQxrLbUxB_3RR-C9Ybr57Fl6bExM2WhJCSk_w2IJyKZD1gRXFY_OYpuoDMsAXIH_7lTwUHP5cKkKXydpZft-0BCDjraoWch_T1XXH7uWASrLaFVPBRGdzao_Lk7DfFY0PilmiXQCe4nToPfGPV2uUg9l7L1XgAObKR7dGsSWqcX1"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold">Alex Rivera</span>
+<span class="text-[10px] text-on-surface-variant">45m ago</span>
+</div>
+<div class="bg-white p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl border border-outline-variant shadow-sm">
+<p class="font-body-sm text-body-sm">Looks great, Sarah! Could we try a version where the FAB is centered? I'm worried about left-handed reachability.</p>
+</div>
+<div class="flex gap-4 pt-1">
+<button class="text-[10px] text-primary font-bold hover:underline">Reply</button>
+<button class="text-[10px] text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">thumb_up</span> 2
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Comment Input -->
+<div class="p-stack-md bg-white border-t border-outline-variant">
+<div class="relative">
+<textarea class="w-full pl-4 pr-12 py-3 bg-surface-container-low border border-outline-variant rounded-xl text-body-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none custom-scrollbar" placeholder="Write a comment..." rows="1"></textarea>
+<button class="absolute right-3 top-2.5 text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="flex items-center gap-3 mt-2 px-1">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Actions Footer -->
+<div class="p-stack-md border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between px-stack-lg">
+<button class="flex items-center gap-2 text-error hover:bg-error-container/10 px-4 py-2 rounded-lg transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                    Delete Task
+                </button>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container-low transition-colors" onclick="history.back()">
+                        Close
+                    </button>
+<button class="px-8 py-2 bg-primary-container text-on-primary font-label-md text-label-md font-bold rounded-lg shadow-sm hover:opacity-90 transition-opacity">
+                        Save Changes
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed on Details as per context rules -->
+<!-- Determined as irrelevant for focused task editing view -->
+<script>
+        // Micro-interactions for interactivity
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', (e) => {
+                console.log('Status updated to:', e.target.value);
+                // Future expansion: Trigger notification toast
+            });
+        });
+
+        // Simple textarea autosize
+        const tx = document.getElementsByTagName('textarea');
+        for (let i = 0; i < tx.length; i++) {
+            tx[i].setAttribute('style', 'height:' + (tx[i].scrollHeight) + 'px;overflow-y:hidden;');
+            tx[i].addEventListener("input", OnInput, false);
+        }
+
+        function OnInput() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        }
+    </script>
+</body></html>

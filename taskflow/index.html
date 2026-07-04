@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">TF</div>
+        <div>
+          <h1>TaskFlow</h1>
+          <p>Remote HQ</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="material-symbols-outlined">dashboard</span>Dashboard</button>
+        <button class="nav-item" data-view="tasks"><span class="material-symbols-outlined">view_kanban</span>Tarefas</button>
+        <button class="nav-item" data-view="team"><span class="material-symbols-outlined">groups</span>Equipe</button>
+        <button class="nav-item" data-view="reports"><span class="material-symbols-outlined">bar_chart</span>Relatórios</button>
+        <button class="nav-item" data-view="settings"><span class="material-symbols-outlined">settings</span>Configurações</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Acesso atual</div>
+        <label for="roleSelect">Perfil</label>
+        <select id="roleSelect">
+          <option value="Administrador">Administrador</option>
+          <option value="Gerente">Gerente</option>
+          <option value="Líder">Líder</option>
+          <option value="Membro">Membro</option>
+        </select>
+        <p class="hint">As permissões e ações visíveis mudam conforme o perfil.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="invite-btn" id="quickInvite">Invite Team</button>
+        <div class="footer-links">
+          <button class="ghost-link">Profile</button>
+          <button class="ghost-link">Support</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-layout">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span class="material-symbols-outlined">search</span>
+          <input id="globalSearch" type="search" placeholder="Search tasks, members, or departments..." />
+        </div>
+        <nav class="topbar-tabs">
+          <button class="tab-link active" data-view="dashboard">Projects</button>
+          <button class="tab-link" data-view="activity">Activity</button>
+          <button class="tab-link" data-view="auth">Auth</button>
+        </nav>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="notifyBtn" aria-label="Notificações">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="dot" id="notifyDot"></span>
+          </button>
+          <button class="primary-btn" id="quickCreate">Quick Create</button>
+          <div class="user-chip">
+            <span class="avatar avatar-sm">AR</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view view-auth" data-section="auth">
+          <div class="auth-grid">
+            <article class="hero-panel card">
+              <span class="eyebrow">NOVA VERSÃO 2.0</span>
+              <h2>Gerencie sua equipe remota com clareza e eficiência.</h2>
+              <p>A plataforma centraliza cadastro de empresas, autenticação, tarefas, times, dashboard e notificações em uma única experiência.</p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-jump="signup">Começar Grátis</button>
+                <button class="secondary-btn" data-jump="login">Ver Demonstração</button>
+              </div>
+              <div class="social-proof">
+                <div class="stacked-avatars">
+                  <span class="avatar avatar-xs">JS</span>
+                  <span class="avatar avatar-xs muted">MC</span>
+                  <span class="avatar avatar-xs soft">DR</span>
+                </div>
+                <p><strong>+10k empresas</strong> já otimizam seus processos.</p>
+              </div>
+            </article>
+
+            <article class="auth-card card" id="signup">
+              <div class="card-header">
+                <h3>Criar Conta</h3>
+                <p>Cadastro da empresa e primeiro usuário.</p>
+              </div>
+              <form id="signupForm" class="form-grid">
+                <div>
+                  <label>Empresa</label>
+                  <input id="companyName" required placeholder="Ex: TechCorp Ltda" />
+                </div>
+                <div>
+                  <label>Tamanho da equipe</label>
+                  <select id="companySize" required>
+                    <option value="">Selecione...</option>
+                    <option>1 - 10 pessoas</option>
+                    <option>11 - 50 pessoas</option>
+                    <option>51 - 200 pessoas</option>
+                    <option>200+ pessoas</option>
+                  </select>
+                </div>
+                <div class="full">
+                  <label>E-mail corporativo</label>
+                  <input id="signupEmail" type="email" required placeholder="nome@empresa.com.br" />
+                </div>
+                <div class="full">
+                  <label>Senha</label>
+                  <input id="signupPassword" type="password" required minlength="8" placeholder="Mínimo 8 caracteres" />
+                </div>
+                <div class="full inline-check">
+                  <input id="termsAccepted" type="checkbox" required />
+                  <label for="termsAccepted">Concordo com os Termos de Uso e Privacidade.</label>
+                </div>
+                <button class="primary-btn full" type="submit">Criar Minha Conta Grátis</button>
+                <p class="inline-note full">Já possui uma conta? <button type="button" class="text-link" data-jump="login">Fazer Login</button></p>
+              </form>
+            </article>
+
+            <article class="auth-card card" id="login">
+              <div class="card-header">
+                <h3>Entrar</h3>
+                <p>Login com perfis e permissões simuladas.</p>
+              </div>
+              <form id="loginForm" class="form-grid">
+                <div class="full">
+                  <label>E-mail</label>
+                  <input id="loginEmail" type="email" required placeholder="admin@taskflow.com" />
+                </div>
+                <div class="full">
+                  <label>Senha</label>
+                  <input id="loginPassword" type="password" required placeholder="••••••••" />
+                </div>
+                <div class="full inline-check">
+                  <input id="rememberMe" type="checkbox" checked />
+                  <label for="rememberMe">Manter sessão local</label>
+                </div>
+                <button class="primary-btn full" type="submit">Entrar</button>
+                <p class="inline-note full">Acesso rápido: use qualquer e-mail cadastrado acima.</p>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section class="view active" data-section="dashboard">
+          <div class="page-head">
+            <div>
+              <h2>Dashboard</h2>
+              <p>Resumo de produtividade, desempenho e alertas do dia.</p>
+            </div>
+            <button class="primary-btn" id="inviteTeamBtn">Convidar Membro</button>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="dashboard-grid">
+            <article class="card chart-card">
+              <div class="card-header row">
+                <h3>Tendência de Produtividade</h3>
+                <select id="rangeFilter">
+                  <option>Últimos 7 dias</option>
+                  <option>Últimos 30 dias</option>
+                </select>
+              </div>
+              <div class="bar-chart" id="barChart"></div>
+            </article>
+
+            <article class="card activity-card">
+              <div class="card-header">
+                <h3>Atividade Recente</h3>
+              </div>
+              <div class="activity-list" id="activityList"></div>
+            </article>
+
+            <article class="card donut-card">
+              <div class="card-header">
+                <h3>Distribuição por Prioridade</h3>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut" id="donutChart">
+                  <div class="donut-inner">
+                    <strong id="criticalPct">75%</strong>
+                    <span>Críticas</span>
+                  </div>
+                </div>
+                <ul class="legend">
+                  <li><span class="swatch high"></span> Alta</li>
+                  <li><span class="swatch medium"></span> Média</li>
+                  <li><span class="swatch low"></span> Baixa</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card today-card">
+              <div class="card-header row">
+                <h3>Tarefas para Hoje</h3>
+                <span class="pill danger">3 urgentes</span>
+              </div>
+              <div class="todo-list" id="todayTasks"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-section="tasks">
+          <div class="page-head">
+            <div>
+              <h2>Quadro Kanban</h2>
+              <p>Crie, edite, atribua e filtre tarefas com status, prazo, prioridade e etiquetas.</p>
+            </div>
+            <div class="team-strip">
+              <span>Equipe:</span>
+              <div class="stacked-avatars">
+                <span class="avatar avatar-xs">JS</span>
+                <span class="avatar avatar-xs muted">MC</span>
+                <span class="avatar avatar-xs soft">DR</span>
+                <span class="avatar avatar-xs badge">+5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters card">
+            <div>
+              <label>Busca por título</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">search</span>
+                <input id="titleFilter" placeholder="Digite para filtrar..." />
+              </div>
+            </div>
+            <div>
+              <label>Responsável</label>
+              <select id="assigneeFilter"></select>
+            </div>
+            <div>
+              <label>Prioridade</label>
+              <select id="priorityFilter">
+                <option value="Todas">Todas</option>
+                <option value="Alta">Alta</option>
+                <option value="Média">Média</option>
+                <option value="Baixa">Baixa</option>
+              </select>
+            </div>
+            <div>
+              <label>Status</label>
+              <select id="statusFilter"></select>
+            </div>
+            <div>
+              <label>Prazo</label>
+              <select id="dueFilter">
+                <option value="Qualquer">Qualquer</option>
+                <option value="Hoje">Hoje</option>
+                <option value="Esta semana">Esta semana</option>
+                <option value="Vencido">Vencido</option>
+              </select>
+            </div>
+            <div>
+              <label>Etiqueta</label>
+              <select id="tagFilter"></select>
+            </div>
+            <div>
+              <label>Departamento</label>
+              <select id="departmentFilter"></select>
+            </div>
+          </div>
+
+          <div class="kanban" id="kanbanBoard"></div>
+        </section>
+
+        <section class="view" data-section="team">
+          <div class="page-head">
+            <div>
+              <h2>Team Management</h2>
+              <p>Controle de acesso por perfis, departamentos e convites.</p>
+            </div>
+            <button class="primary-btn">Convidar Membro</button>
+          </div>
+
+          <div class="metric-grid team-metrics" id="teamMetrics"></div>
+
+          <div class="card team-table-card">
+            <div class="toolbar">
+              <div class="tabs">
+                <button class="pill-tab active">Todos</button>
+                <button class="pill-tab">Design</button>
+                <button class="pill-tab">Engineering</button>
+                <button class="pill-tab">Marketing</button>
+                <button class="pill-tab">Product</button>
+                <button class="pill-tab">Operations</button>
+              </div>
+              <div class="toolbar-actions">
+                <button class="secondary-btn small">Filtros</button>
+                <button class="secondary-btn small">Exportar</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Departamento</th>
+                    <th>Perfil</th>
+                    <th>Status</th>
+                    <th class="right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="teamTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tips-grid">
+            <article class="tip-card blue">
+              <span class="material-symbols-outlined">info</span>
+              <div>
+                <h3>Dica de Segurança</h3>
+                <p>Revise os perfis de administrador periodicamente e restrinja acessos críticos apenas a pessoas de confiança.</p>
+              </div>
+            </article>
+            <article class="tip-card green">
+              <span class="material-symbols-outlined">history</span>
+              <div>
+                <h3>Log de Atividade</h3>
+                <p>O histórico registra convites, mudanças de perfil, comentários e atribuições de tarefas no painel local.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-section="reports">
+          <div class="page-head">
+            <div>
+              <h2>Reports</h2>
+              <p>Indicadores de produtividade e desempenho para liderança e operação.</p>
+            </div>
+          </div>
+          <div class="reports-grid">
+            <article class="card report-card">
+              <h3>Eficiência do Time</h3>
+              <strong id="efficiencyValue">94.2%</strong>
+              <p>Tarefas concluídas no prazo versus total previsto.</p>
+            </article>
+            <article class="card report-card">
+              <h3>Lead Time Médio</h3>
+              <strong id="leadTimeValue">2.8 dias</strong>
+              <p>Tempo médio entre criação e conclusão das tarefas.</p>
+            </article>
+            <article class="card report-card">
+              <h3>Notificações</h3>
+              <strong id="notifValue">3 novas</strong>
+              <p>Alertas de atribuição, comentários e prazos vencendo.</p>
+            </article>
+            <article class="card report-card">
+              <h3>Conformidade</h3>
+              <strong id="accessValue">100%</strong>
+              <p>Perfis e permissões revisados para o workspace atual.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-section="settings">
+          <div class="page-head">
+            <div>
+              <h2>Configurações</h2>
+              <p>Empresa, usuários, departamentos, etiquetas e preferências.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <article class="card settings-card">
+              <h3>Workspace</h3>
+              <p>TaskFlow Remote HQ</p>
+              <input value="TaskFlow Remote HQ" />
+              <input value="contato@taskflow.com" />
+            </article>
+            <article class="card settings-card">
+              <h3>Preferências</h3>
+              <label><input type="checkbox" checked /> Notificações de atribuição</label>
+              <label><input type="checkbox" checked /> Comentários internos</label>
+              <label><input type="checkbox" /> Modo compacto no kanban</label>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-section="activity">
+          <div class="page-head">
+            <div>
+              <h2>Activity</h2>
+              <p>Feed com os eventos recentes do workspace.</p>
+            </div>
+          </div>
+          <div class="card activity-stream" id="activityStream"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

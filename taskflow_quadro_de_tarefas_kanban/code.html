@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFlow - Kanban Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f3effc",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-container": "#885500",
+                        "surface-bright": "#fcf8ff",
+                        "on-surface": "#1b1b24",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-highest": "#e4e1ee",
+                        "outline-variant": "#c7c4d8",
+                        "surface-dim": "#dcd8e5",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-fixed": "#2a1700",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e4e1ee",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline": "#777587",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006c49",
+                        "primary": "#3525cd",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-tint": "#4d44e3",
+                        "surface-container": "#f0ecf9",
+                        "on-tertiary-container": "#ffd4a4",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "on-background": "#1b1b24",
+                        "secondary-container": "#6cf8bb",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f5f2ff",
+                        "background": "#fcf8ff",
+                        "on-secondary-container": "#00714d",
+                        "tertiary": "#684000",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container-high": "#eae6f4",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#fcf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-xs": "4px",
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "24px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "stack-xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .kanban-column {
+            min-width: 300px;
+            max-width: 320px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-white dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col py-stack-lg z-50">
+<div class="px-stack-lg mb-stack-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">TaskFlow</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Remote HQ</p>
+</div>
+<nav class="flex-1 px-stack-md space-y-stack-xs">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors opacity-80 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">allo</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Team</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-stack-md pt-stack-lg border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-stack-sm bg-primary text-on-primary py-stack-sm rounded-lg font-label-md mb-stack-lg transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Invite Team
+            </button>
+<div class="space-y-stack-xs">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline h-16 flex justify-between items-center px-margin-desktop w-full">
+<div class="flex items-center gap-stack-xl">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none w-64 transition-all" placeholder="Search tasks..." type="text"/>
+</div>
+<nav class="flex items-center gap-stack-lg">
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary font-label-md py-5 h-16 flex items-center transition-all" href="#">Projects</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md py-5 h-16 flex items-center hover:text-primary transition-all" href="#">Activity</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center gap-stack-sm bg-primary text-on-primary px-stack-md py-2 rounded-lg font-label-md active:scale-95 duration-200">
+                    Quick Create
+                </button>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional studio portrait of a corporate project manager with a friendly smile, clean lighting, neutral background, modern corporate aesthetics, 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzAGbBD4wLQ-anQZyoY4UEWupavXf3GzfclEv9YJmK2rgl8nxr0An_J9Tt6qGiluNQuhtTG3ycZDEmb3GdQz6qCh9wGhxlGHuQjzgEf4ZIRqVgGJ2z0VPT25g6xiTZkxGubkPQxKbxFH51CrZoPP35CJdLXRoVGDOMUNreg0oZ43Z0HzAqgqcHgoJ0GFks5TgSy4OgLpyrBLvLQIQNlqcm5bOPvIDwRQjlApI0Z6lwoDtzOO_SXpV7-zgnHdlWHBc2U0Ab6-rbIg2N"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-stack-lg max-w-[1440px]">
+<!-- Filter & Search Bar Area -->
+<section class="mb-stack-xl">
+<div class="flex flex-wrap items-center justify-between gap-stack-md mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg">Quadro Kanban</h2>
+<div class="flex items-center gap-stack-sm">
+<span class="text-body-sm text-on-surface-variant">Equipe:</span>
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Close up face of a creative professional designer, modern glasses, vibrant studio lighting, high resolution, soft color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKVYNGvCZxe06_0cQQgK0x5QHjQd4a0LxcLcBg_eYJJrC3cbOQVxW7WTn2eH3tDtvVAawA9Ym7g97DhRRLQLvbzSPgKhtI77MijzB-Yb6pcJm-fYr8Ka4fua-CyAqK9D2p85KSv-sPhOUkZyn38gnwRGEkn2A3dFHHZ6gJdd3WTNS7HJHdAXm_ZdqV1fCJAIbtIx3nN7bVEwVpRnYP6o1P9GbpqGxC5IzsHsOO7mNW6hDY9Vk_hmrPJjekq1qvQliNdKPx1QOE5ACq"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Portrait of a young software engineer, focused expression, cinematic lighting with teal and orange accents, tech-oriented style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxDhTXFGPK44CHUuWkYh58qSehMSrEjZLAkX4_1DANnqpc6STBZ47HZbYCKahfPmzSupNm5CGJuHWUv06MtQyB_zcKkjtHL9Ujlrw-XMTNob75JeL7U_TLbhDNmTxlapagCupM0RNhscHVUUPeTyiq6INjkUzzdr5WnD_q43pmGTSJnDVqNFBOmVEHMHR6HKEWP_Lgb_AFAU-V2PRE-BT2IpUUcqovHbsSmFWQ7T41YDOaIEVFO3iUevXiwsyQWZ6iHvZl-1F2bWT6"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Face of a senior female executive, sophisticated corporate attire, warm natural lighting, professional office environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWapuZMeP2owpokpGvSQbBIbcZYdqU-EgaEghwx8-d3lzDL0jTFe0gL4EtyHImA0jteJ_Eg8IUd-SXf4Lk1zF8saO5xsOFqLTMRTMLc6eI_7n2aMeTNhBPIV2YJciivmp5uh_On1cGQYQSUaxNhiPWGGj__O8P9HOkSethQxTsOF7C6ndpqkLLputpJXWaLNjENkyeE7uBf4FYQ41KmBQKv-VOILgC6OoSekqvhrPc3lzGpKYed9MuRk_abPp322o9f7rt9ibDiiKP"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center text-label-sm">+5</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-stack-md rounded-xl border border-outline-variant shadow-sm flex flex-wrap gap-stack-md items-end">
+<div class="flex-1 min-w-[200px]">
+<label class="block text-label-sm mb-1 text-on-surface-variant">Busca por título</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Digite para filtrar..." type="text"/>
+</div>
+</div>
+<div class="w-36">
+<label class="block text-label-sm mb-1 text-on-surface-variant">Responsável</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary outline-none appearance-none">
+<option>Todos</option>
+<option>João Silva</option>
+<option>Ana Lima</option>
+</select>
+</div>
+<div class="w-36">
+<label class="block text-label-sm mb-1 text-on-surface-variant">Prioridade</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary outline-none">
+<option>Todas</option>
+<option>Alta</option>
+<option>Média</option>
+<option>Baixa</option>
+</select>
+</div>
+<div class="w-36">
+<label class="block text-label-sm mb-1 text-on-surface-variant">Prazo</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary outline-none">
+<option>Qualquer</option>
+<option>Hoje</option>
+<option>Esta semana</option>
+</select>
+</div>
+<button class="h-10 px-stack-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container transition-colors rounded-lg flex items-center gap-2 font-label-md">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Mais Filtros
+                    </button>
+</div>
+</section>
+<!-- Kanban Board -->
+<div class="flex gap-stack-lg overflow-x-auto pb-stack-xl min-h-[716px]">
+<!-- Column: A Fazer -->
+<div class="kanban-column flex flex-col gap-stack-md">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm">A Fazer</h3>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-sm">4</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex flex-col gap-stack-md">
+<!-- Card 1 -->
+<div class="glass-card p-stack-md rounded-lg border-l-4 border-amber-500 shadow-sm hover:shadow-md transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-amber-100 text-amber-800 text-[10px] uppercase font-bold px-2 py-0.5 rounded">Alta Prioridade</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">edit</span>
+</div>
+<h4 class="font-body-md text-on-surface mb-stack-md">Arquitetura de Banco de Dados</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="text-[12px]">24 Out</span>
+</div>
+<div class="flex items-center -space-x-1">
+<img class="w-6 h-6 rounded-full border border-white" data-alt="Detailed close up of a focused designer working in a brightly lit studio with primary indigo and emerald accents, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN7zDxHJAMgTHZOMxbzwOTiIIOP3zhthD8Qlf8-TXeB4J0rv19CErmxPxMHhXK9CujK7GUJJsM3i4babh0mh5ixSR9a-U-B3EWpQCSFwtiJyUAwowGrsUxpiLHYPHY-VtN0BGuIWutjMVsL_ODezbdcbtOz6kHW6R_klfoCvd7CuG0C557lZ14miPeDq6A3WzM0YdQO7fpEuay7qm59Yy9s7phQ6hJ158mxYwILm1t3nW5dhNHC0x1ywMxg2hWELRhthDSkU8Ppa29"/>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border border-white flex items-center justify-center text-[10px]">+1</div>
+</div>
+</div>
+<div class="mt-stack-md pt-stack-sm border-t border-outline-variant flex gap-3 text-on-surface-variant">
+<div class="flex items-center gap-1 text-[12px]"><span class="material-symbols-outlined text-[14px]">chat_bubble</span> 2</div>
+<div class="flex items-center gap-1 text-[12px]"><span class="material-symbols-outlined text-[14px]">attach_file</span> 1</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-stack-md rounded-lg border-l-4 border-primary shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-primary-fixed text-primary text-[10px] uppercase font-bold px-2 py-0.5 rounded">Média</span>
+</div>
+<h4 class="font-body-md text-on-surface mb-stack-md">Design System - Componentes UI</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="text-[12px]">28 Out</span>
+</div>
+<img class="w-6 h-6 rounded-full border border-white" data-alt="Portrait of a developer in a modern office with colorful workspace aesthetics, sharp focus on facial features, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYpEdvt-vbd5fv-r4DP4_Pp0dhPxViqIbVJi9jH2iFadr-2-2SfwlIVDLs0BlheYYpiQtq1Gbb1Tm0eo_7YLRJIczQY3m6whPGWoH2Fsatua7yeT1scbdKQTCfeRWKhsgX4SQa-B1K-4XL2ekfRtwGRo-1wj2QzQ8NFZlCfonz_GPi8p6BYBP9Vb5ifK44Jwxq99ShCafuYCxw1Mh3D4redt0B3zDzaJxRYLWdyxnege0qSaB19Dbueif4Exmaypp9xSw1CFADgWVz"/>
+</div>
+</div>
+</div>
+<button class="w-full py-stack-sm border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2 font-label-md">
+<span class="material-symbols-outlined">add</span>
+                        Adicionar Tarefa
+                    </button>
+</div>
+<!-- Column: Em Progresso -->
+<div class="kanban-column flex flex-col gap-stack-md">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm">Em Progresso</h3>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-sm">2</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-md">
+<div class="glass-card p-stack-md rounded-lg border-l-4 border-emerald-500 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-emerald-100 text-emerald-800 text-[10px] uppercase font-bold px-2 py-0.5 rounded">Em Execução</span>
+</div>
+<h4 class="font-body-md text-on-surface mb-stack-md">Configuração do Pipeline CI/CD</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-stack-sm text-error">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span class="text-[12px] font-bold">Hoje</span>
+</div>
+<div class="flex items-center">
+<img class="w-6 h-6 rounded-full border border-white" data-alt="Digital art of a technology professional, minimalist background, high contrast lighting, vibrant primary blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD34MBNkEAFnC_8Pyesq8b0AOTb66uu26Eczl53Y_M6M_nMc3dUUiyh0QqHjlefo4pp9KzB5tPmh0iSQh4tI27llXCDWo-Qad6GqgX0mVslXVNCGpuYg1-ukdo-GiSa9kEb8HD3GXBAtidviyyFm_tsGJcSpvK3Mxm1zmWLZL1W_-mz6HhT1VZD2SeXcC7GdsMwQO7-FcylS_G1fTSmPs97xuM67TYiFLvJ_P2-JF_-hCm99Ao6eZ6U0MbgTtZrqo7W0ZFa7P-Jnf93"/>
+</div>
+</div>
+<div class="mt-stack-md pt-stack-sm border-t border-outline-variant flex gap-3 text-on-surface-variant">
+<div class="flex items-center gap-1 text-[12px]"><span class="material-symbols-outlined text-[14px]">chat_bubble</span> 5</div>
+</div>
+</div>
+</div>
+<button class="w-full py-stack-sm border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant hover:border-primary transition-all flex items-center justify-center gap-2 font-label-md">
+<span class="material-symbols-outlined">add</span>
+                        Adicionar Tarefa
+                    </button>
+</div>
+<!-- Column: Em Revisão -->
+<div class="kanban-column flex flex-col gap-stack-md">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm">Em Revisão</h3>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-sm">1</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-md">
+<div class="glass-card p-stack-md rounded-lg border-l-4 border-indigo-400 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-indigo-100 text-indigo-800 text-[10px] uppercase font-bold px-2 py-0.5 rounded">Média</span>
+</div>
+<h4 class="font-body-md text-on-surface mb-stack-md">Documentação de API Externa</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="text-[12px]">22 Out</span>
+</div>
+<img class="w-6 h-6 rounded-full border border-white" data-alt="Corporate portrait of an office professional in a bright environment, clean design, 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPiVMAojpcbHUfB7AsDcw5-Ye1SuWIzZNAZ1Q5BXVV41hcRitirYuHDQqizxN-nWSl5theTbutF3KmFNhhwmgQttozKQDxeylKYxNE0kOPyrPCI4n-z4Rku4KagHHrEv2NjAyPJHmifBcA3zPik0BMAML4MAB4XCxvxwd78CRIDwV_Ej5PXbkDbASQTBYvoIl3IRxCNlUCwsqXl3RcxJAUkfZcxbwDJEm0IHo9er6V75EQ0icEjP1aDkvAFw8Vm8XBheJTNUIzGKqn"/>
+</div>
+</div>
+</div>
+<button class="w-full py-stack-sm border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant hover:border-primary transition-all flex items-center justify-center gap-2 font-label-md">
+<span class="material-symbols-outlined">add</span>
+                        Adicionar Tarefa
+                    </button>
+</div>
+<!-- Column: Concluído -->
+<div class="kanban-column flex flex-col gap-stack-md opacity-75 grayscale-[0.2]">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm">Concluído</h3>
+<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-label-sm">12</span>
+</div>
+</div>
+<div class="flex flex-col gap-stack-md">
+<div class="bg-surface-container-low p-stack-md rounded-lg border border-outline-variant shadow-sm transition-all line-through decoration-on-surface-variant/30">
+<h4 class="font-body-md text-on-surface-variant mb-stack-md">Setup Inicial do Servidor</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-stack-sm text-emerald-600">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="text-[12px]">Finalizado</span>
+</div>
+<img class="w-6 h-6 rounded-full border border-white" data-alt="Portrait of a young tech expert with glasses, smiling confidently in a modern studio with dynamic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNPvm-Dp_N3_WJjzIYg4pSneSuJ8nB4qwOHaj1A7YFeq8ic3o3zTF0xo0H5yI0nyr6MkWthA0CDNh37S3QDVcVJUEcwinedYYm9VdnM15VvMA3LjUNv4lu4BeoXlVlSxkVDlUTI-sGK_3frCThUVBuaveHrQI9sfJiMjAmBRKhSGFa06gciy553eHJgwBxDVL1xo7zsxmkAYE9KPz-Kj_ED8OfuXTMBTCSolnn8xtIF8r39qHiJRsQ9maXAQr5p6E1icEE0fc1HKh3"/>
+</div>
+</div>
+</div>
+<button class="w-full py-stack-sm border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant hover:border-primary transition-all flex items-center justify-center gap-2 font-label-md">
+<span class="material-symbols-outlined">add</span>
+                        Adicionar Tarefa
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simple search feedback
+        const searchInput = document.querySelector('input[placeholder="Digite para filtrar..."]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.kanban-column h4').forEach(title => {
+                const card = title.closest('.glass-card') || title.closest('.bg-surface-container-low');
+                if (title.textContent.toLowerCase().includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>
